@@ -1,0 +1,286 @@
+definitions:
+  handler.ForgotPasswordInput:
+    properties:
+      email:
+        type: string
+    type: object
+  handler.LoginInput:
+    properties:
+      identity:
+        type: string
+      password:
+        type: string
+    type: object
+  handler.NewUser:
+    properties:
+      email:
+        type: string
+      enabled:
+        type: boolean
+      first_name:
+        type: string
+      last_name:
+        type: string
+      password:
+        type: string
+      role_ids:
+        description: Optional field for assigning roles during creation
+        items:
+          type: string
+        type: array
+      username:
+        type: string
+    type: object
+  handler.ResetPasswordInput:
+    properties:
+      password:
+        type: string
+      token:
+        type: string
+    type: object
+  handler.UpdatePasswordInput:
+    properties:
+      conf_new_password:
+        type: string
+      current_password:
+        type: string
+      new_password:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /forgot-password:
+    post:
+      consumes:
+      - application/json
+      description: Sends a password reset email to the user with a unique reset token.
+      parameters:
+      - description: User Email for Password Reset
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.ForgotPasswordInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Password reset instructions sent successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: User not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Forgot Password
+      tags:
+      - Auth
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate a user using their identity (email or username) and
+        password.
+      parameters:
+      - description: User login credentials
+        in: body
+        name: login
+        required: true
+        schema:
+          $ref: '#/definitions/handler.LoginInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Redirects to the dashboard after successful login
+          schema:
+            type: string
+        "400":
+          description: Invalid request payload
+          schema: {}
+        "401":
+          description: Invalid credentials or user not found
+          schema: {}
+        "500":
+          description: Internal server error
+          schema: {}
+      summary: User Login
+      tags:
+      - Auth
+  /logout:
+    get:
+      description: Logs out the user by clearing the authentication token cookie.
+      produces:
+      - application/json
+      responses:
+        "302":
+          description: Redirects to the login page after successful logout
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema: {}
+      summary: User Logout
+      tags:
+      - Auth
+  /reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Resets the user's password using a valid reset token.
+      parameters:
+      - description: Reset Token and New Password
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.ResetPasswordInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Password updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid or expired reset token
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Reset Password
+      tags:
+      - Auth
+  /user:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user with the provided details, including optional
+        role assignments.
+      parameters:
+      - description: User creation payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.NewUser'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body or role ID
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error while creating user
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Create a New User
+      tags:
+      - User
+  /user/password:
+    put:
+      consumes:
+      - application/json
+      description: Updates the user's password using their current password and a
+        valid JWT token for authentication.
+      parameters:
+      - description: JWT Token in Cookie
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Password Update Payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.UpdatePasswordInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Password updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid token or input format
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Incorrect current password
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: User not found
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Validation error
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Update User Password
+      tags:
+      - User
+  /validate:
+    get:
+      consumes:
+      - application/json
+      description: Validates the user's session using the JWT token stored in cookies.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Valid session with user details
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid or malformed token
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Token expired
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Validate User Session
+      tags:
+      - Auth
+swagger: "2.0"
