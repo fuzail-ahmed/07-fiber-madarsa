@@ -1,8 +1,8 @@
 package router
 
 import (
-	"daululoom-alamgir-server/handler"
-	"daululoom-alamgir-server/middleware"
+	"07-fiber-madarsa/handler"
+	"07-fiber-madarsa/middleware"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/logger"

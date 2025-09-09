@@ -1,7 +1,7 @@
 package middleware
 
 import (
-	"daululoom-alamgir-server/config"
+	"07-fiber-madarsa/config"
 
 	"github.com/gofiber/fiber/v2"
 	jwtware "github.com/gofiber/jwt/v2"

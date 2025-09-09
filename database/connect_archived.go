@@ -2,7 +2,7 @@ package database
 
 // import (
 // 	"context"
-// 	"daululoom-alamgir-server/model"
+// 	"07-fiber-madarsa/model"
 // 	"fmt"
 // 	"log"
 

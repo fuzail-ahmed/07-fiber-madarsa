@@ -1,9 +1,9 @@
 package handler
 
 import (
-	"daululoom-alamgir-server/config"
-	"daululoom-alamgir-server/database"
-	"daululoom-alamgir-server/model"
+	"07-fiber-madarsa/config"
+	"07-fiber-madarsa/database"
+	"07-fiber-madarsa/model"
 	"errors"
 	"time"
 

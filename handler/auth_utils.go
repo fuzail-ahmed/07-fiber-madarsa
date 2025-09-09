@@ -1,7 +1,7 @@
 package handler
 
 import (
-	"daululoom-alamgir-server/config"
+	"07-fiber-madarsa/config"
 	"errors"
 	"fmt"
 	"log"

@@ -9,10 +9,10 @@ import (
 	"strconv"
 	"time"
 
-	"daululoom-alamgir-server/config"
-	"daululoom-alamgir-server/database"
-	"daululoom-alamgir-server/model"
-	"daululoom-alamgir-server/utils"
+	"07-fiber-madarsa/config"
+	"07-fiber-madarsa/database"
+	"07-fiber-madarsa/model"
+	"07-fiber-madarsa/utils"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"

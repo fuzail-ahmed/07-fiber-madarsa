@@ -1,8 +1,8 @@
 package handler
 
 import (
-	"daululoom-alamgir-server/database"
-	"daululoom-alamgir-server/model"
+	"07-fiber-madarsa/database"
+	"07-fiber-madarsa/model"
 
 	"github.com/gofiber/fiber/v2"
 )

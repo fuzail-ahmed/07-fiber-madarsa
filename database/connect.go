@@ -1,8 +1,8 @@
 package database
 
 import (
-	"daululoom-alamgir-server/config"
-	"daululoom-alamgir-server/model"
+	"07-fiber-madarsa/config"
+	"07-fiber-madarsa/model"
 	"fmt"
 	"strconv"
 
